@@ -1,0 +1,13 @@
+{
+  "extends": "./tooling/tsconfig/base.json",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": [
+    "commitlint.config.ts",
+    "vitest.workspace.ts",
+    "tooling/**/*.ts",
+    "apps/**/*.ts",
+    "packages/**/*.ts"
+  ]
+}

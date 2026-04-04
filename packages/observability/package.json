@@ -1,0 +1,33 @@
+{
+  "name": "@ardtire/observability",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared OpenTelemetry bootstrap and trace propagation helpers for the Ardtire Governance Platform.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./propagation": {
+      "types": "./dist/propagation.d.ts",
+      "default": "./dist/propagation.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/sdk-node": "0.214.0"
+  }
+}

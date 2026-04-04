@@ -1,0 +1,62 @@
+[changelog]
+header = """
+# Changelog
+
+All notable changes to this repository are documented in this file.
+"""
+body = """
+{% if version %}## {{ version }} - {{ timestamp | date(format="%Y-%m-%d") }}{% else %}## Unreleased{% endif %}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group }}
+{% for commit in commits %}
+- {{ commit.message | upper_first }}
+{% endfor %}
+{% endfor %}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+tag_pattern = "v[0-9]*"
+sort_commits = "oldest"
+
+[[commit_parsers]]
+message = "^feat"
+group = "Features"
+
+[[commit_parsers]]
+message = "^fix"
+group = "Fixes"
+
+[[commit_parsers]]
+message = "^docs"
+group = "Documentation"
+
+[[commit_parsers]]
+message = "^refactor"
+group = "Refactoring"
+
+[[commit_parsers]]
+message = "^perf"
+group = "Performance"
+
+[[commit_parsers]]
+message = "^test"
+group = "Testing"
+
+[[commit_parsers]]
+message = "^build"
+group = "Build"
+
+[[commit_parsers]]
+message = "^ci"
+group = "CI"
+
+[[commit_parsers]]
+message = "^security"
+group = "Security"
+
+[[commit_parsers]]
+message = ".*"
+group = "Other"

@@ -1,0 +1,27 @@
+name: Stale
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Mark and Close Stale Items
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apply stale policy
+        uses: actions/stale@v9
+        with:
+          days-before-stale: 30
+          days-before-close: 14
+          stale-issue-message: This issue has had no activity for 30 days and is being marked stale. Add an update if work is still intended.
+          close-issue-message: This issue was closed after 14 additional days without activity.
+          stale-pr-message: This pull request has had no activity for 30 days and is being marked stale. Add an update if it is still active.
+          close-pr-message: This pull request was closed after 14 additional days without activity.
+          exempt-issue-labels: pinned,security,critical
+          exempt-pr-labels: pinned,security,critical

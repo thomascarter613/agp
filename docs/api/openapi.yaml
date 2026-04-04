@@ -1,0 +1,95 @@
+openapi: 3.1.0
+info:
+  title: Ardtire Governance API
+  version: 0.1.0
+  summary: Core API contract for the Ardtire Governance Platform
+  description: >
+    The Ardtire Governance API defines the canonical service contract baseline for the
+    Ardtire Governance Platform. This initial contract covers platform metadata and
+    health reporting and provides a disciplined starting point for future expansion.
+  contact:
+    name: Thomas J. Carter
+    email: thomas.carter@appliedinnovationcorp.com
+    url: https://www.ardtiresociety.org
+servers:
+  - url: https://staging-api.ardtiresociety.org
+    description: Staging
+  - url: https://api.ardtiresociety.org
+    description: Production
+tags:
+  - name: System
+    description: Platform-level endpoints
+paths:
+  /v1/health:
+    get:
+      tags: [System]
+      operationId: getHealth
+      summary: Get service health
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/meta:
+    get:
+      tags: [System]
+      operationId: getMeta
+      summary: Get service metadata
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetaResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - service
+        - version
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        service:
+          type: string
+          const: ardtire-governance-platform
+        version:
+          type: string
+          examples:
+            - 0.1.0
+    MetaResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - version
+        - architecture
+        - environment
+      properties:
+        name:
+          type: string
+          enum:
+            - Ardtire Governance API
+        version:
+          type: string
+          enum:
+            - 0.1.0
+        architecture:
+          type: string
+          enum:
+            - modular monolith with bounded contexts
+        environment:
+          type: string
+          enum:
+            - development
+            - test
+            - staging
+            - production

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.4/schema.json",
+  "changelog": false,
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "restricted",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@ardtire/eslint-config",
+    "@ardtire/prettier-config",
+    "@ardtire/tsconfig",
+    "@ardtire/vitest-config",
+    "@ardtire/contracts",
+    "@ardtire/shared",
+    "@ardtire/observability",
+    "@ardtire/api"
+  ]
+}

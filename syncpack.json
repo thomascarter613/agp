@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JamieMason/syncpack/main/schema.json",
+  "dependencyTypes": [
+    "dev",
+    "overrides",
+    "peer",
+    "prod",
+    "resolutions"
+  ],
+  "semverGroups": [
+    {
+      "label": "use exact versions everywhere",
+      "packages": ["**"],
+      "dependencies": ["**"],
+      "range": ""
+    }
+  ],
+  "sortAz": [
+    "contributors",
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+    "scripts"
+  ],
+  "sortFirst": [
+    "name",
+    "version",
+    "private",
+    "description",
+    "license",
+    "packageManager",
+    "type",
+    "engines",
+    "author"
+  ]
+}

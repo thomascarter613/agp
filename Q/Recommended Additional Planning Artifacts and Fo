@@ -1,0 +1,830 @@
+# Recommended Additional Planning Artifacts and Folder Structure for `planning/` and `docs/ai/`
+
+**Progress: 8 of 9 topics complete · 1 remaining**
+
+At this point, you already have:
+
+* a revised complexity rating
+* a revised canonical pre-code manifest
+* ordered slice sequencing
+* sprint and delivery-wave structure
+* Git discipline
+* control artifacts
+* AI continuity principles
+
+The next step is to make the supporting folders themselves explicit so they become usable, durable parts of the repo rather than vague intentions.
+
+The two most important support areas now are:
+
+* `planning/`
+* `docs/ai/`
+
+These are the folders that turn the project from “well documented” into **operationally controllable across time**.
+
+---
+
+## Why these two folders matter so much
+
+Traditional projects can sometimes survive with scattered planning notes and ad hoc onboarding.
+
+Your project should not rely on that.
+
+Because you are intentionally building:
+
+* a large pre-code corpus
+* a slice-based execution plan
+* long-running AI-assisted collaboration
+* a frozen broad v1 with high risk of drift
+
+you need:
+
+### `planning/`
+
+for **live execution control**
+
+and
+
+### `docs/ai/`
+
+for **AI continuity and task alignment**
+
+That separation is useful because these two folders serve different functions.
+
+---
+
+# Part 1 — Recommended `planning/` Folder
+
+This folder should hold **live management/control artifacts**, not timeless domain or architecture canon.
+
+That means if a file answers:
+
+* where are we now?
+* what is active?
+* what is blocked?
+* what comes next?
+* what changed this week?
+* what is ready or not ready?
+
+it probably belongs in `planning/`.
+
+---
+
+## Recommended `planning/` tree
+
+```text
+planning/
+├── PROGRAM_DASHBOARD.md
+├── CURRENT_PHASE.md
+├── CURRENT_WAVE.md
+├── CURRENT_SPRINT.md
+├── ACTIVE_SLICE.md
+├── NEXT_10_ACTIONS.md
+├── BLOCKERS_AND_DECISIONS_PENDING.md
+├── CHANGE_CONTROL_LOG.md
+├── IMPLEMENTATION_BACKLOG.md
+├── DOC_COMPLETION_TRACKER.md
+├── ADR_STATUS_TRACKER.md
+├── RELEASE_READINESS_TRACKER.md
+├── SPRINTS/
+│   ├── SPRINT-00.md
+│   ├── SPRINT-01.md
+│   ├── SPRINT-02.md
+│   └── ...
+├── WAVES/
+│   ├── PRECODE-WAVE-0.md
+│   ├── PRECODE-WAVE-1.md
+│   ├── PRECODE-WAVE-2.md
+│   ├── PRECODE-WAVE-3.md
+│   ├── PRECODE-WAVE-4.md
+│   ├── PRECODE-WAVE-5.md
+│   ├── IMPLEMENTATION-WAVE-1.md
+│   ├── IMPLEMENTATION-WAVE-2.md
+│   └── ...
+├── SLICES/
+│   ├── SLICE-00.md
+│   ├── SLICE-01.md
+│   ├── SLICE-02.md
+│   └── ...
+└── STATUS_HISTORY/
+    ├── 2026-04.md
+    ├── 2026-05.md
+    └── ...
+```
+
+This is a very strong live-control structure.
+
+---
+
+# Part 2 — What each `planning/` file should do
+
+## `PROGRAM_DASHBOARD.md`
+
+This is the top-level “where are we?” file.
+
+### It should contain:
+
+* current phase
+* current wave
+* current sprint
+* active slice
+* last completed slice
+* next planned slice
+* blockers
+* pending ADRs
+* doc completion summary
+* implementation readiness %
+* release readiness summary
+
+### Why it matters
+
+It provides the fastest situational awareness for both humans and AI.
+
+---
+
+## `CURRENT_PHASE.md`
+
+Defines the program’s current phase.
+
+Examples:
+
+* project foundations
+* pre-code architecture definition
+* thin-slice domain definition
+* implementation wave 2
+* release hardening
+
+### Why it matters
+
+It keeps the project from acting like all phases are happening at once.
+
+---
+
+## `CURRENT_WAVE.md`
+
+Defines which delivery wave is active.
+
+This file helps bridge between high-level phase and concrete sprint execution.
+
+---
+
+## `CURRENT_SPRINT.md`
+
+Defines the current sprint, its goals, and its boundaries.
+
+### It should contain:
+
+* sprint ID
+* dates
+* objectives
+* included slices/artifacts
+* exclusions
+* dependencies
+* done criteria
+
+### Why it matters
+
+It keeps execution concrete.
+
+---
+
+## `ACTIVE_SLICE.md`
+
+This is one of the most useful files in the entire project.
+
+### It should contain:
+
+* active slice ID and name
+* purpose
+* why this slice is active now
+* dependencies
+* in-scope work
+* out-of-scope work
+* required docs/artifacts
+* acceptance criteria
+* what follows next
+
+### Why it matters
+
+It keeps both humans and AI focused on the current intended unit of work instead of the most interesting adjacent topic.
+
+---
+
+## `NEXT_10_ACTIONS.md`
+
+This should list the next ten concrete actions in order.
+
+Each action should ideally include:
+
+* title
+* related slice
+* dependency note
+* expected result
+
+### Why it matters
+
+It keeps momentum from dissolving into abstraction.
+
+---
+
+## `BLOCKERS_AND_DECISIONS_PENDING.md`
+
+Tracks unresolved issues.
+
+### It should include:
+
+* blocker or decision title
+* description
+* impact
+* related slice/docs
+* owner
+* status
+* next step
+
+### Why it matters
+
+It keeps uncertainty visible.
+
+---
+
+## `CHANGE_CONTROL_LOG.md`
+
+Records proposed changes against the frozen baseline.
+
+### It should include:
+
+* request ID
+* requested change
+* rationale
+* affected artifacts
+* scope impact
+* decision
+* ADR needed?
+* baseline updated?
+
+### Why it matters
+
+It operationalizes freeze discipline.
+
+---
+
+## `IMPLEMENTATION_BACKLOG.md`
+
+This should be an ordered backlog aligned to slices and waves, not a random task dump.
+
+### Suggested structure
+
+* section by wave
+* tasks grouped by slice
+* note dependencies
+* clearly mark blocked vs ready
+
+### Why it matters
+
+It provides a bridge from planning artifacts into execution tasks.
+
+---
+
+## `DOC_COMPLETION_TRACKER.md`
+
+Tracks the pre-code and supporting doc corpus.
+
+### Suggested fields
+
+* file path
+* title
+* category
+* priority
+* status
+* review state
+* canonicality
+* related slice
+* notes
+
+### Why it matters
+
+At 400+ docs, this becomes extremely helpful.
+
+---
+
+## `ADR_STATUS_TRACKER.md`
+
+Tracks ADR lifecycle.
+
+### Suggested fields
+
+* ADR ID
+* title
+* status
+* owner
+* related domains
+* superseded by
+* notes
+
+### Why it matters
+
+It keeps the decision layer visible.
+
+---
+
+## `RELEASE_READINESS_TRACKER.md`
+
+Even in pre-code, this is useful.
+
+### Suggested readiness areas
+
+* scope
+* architecture
+* domain definitions
+* data/API contracts
+* implementation
+* security/integrity
+* test readiness
+* operations readiness
+* documentation readiness
+
+### Why it matters
+
+It gives a long-horizon completion model.
+
+---
+
+# Part 3 — Planning Subfolders
+
+These subfolders reduce clutter and improve chronology.
+
+---
+
+## `planning/SPRINTS/`
+
+Each sprint gets its own file.
+
+### Example
+
+`SPRINT-03.md`
+
+### It should contain
+
+* sprint objective
+* dates
+* active slice(s)
+* planned outputs
+* exclusions
+* dependencies
+* completion review
+* lessons learned
+* carryover
+
+This is your historical sprint record.
+
+---
+
+## `planning/WAVES/`
+
+Each wave gets a summary file.
+
+### Example
+
+`PRECODE-WAVE-3.md`
+
+### It should contain
+
+* wave objective
+* slices included
+* why this wave exists
+* entry criteria
+* exit criteria
+* success measures
+* risks
+
+This helps preserve macro delivery logic.
+
+---
+
+## `planning/SLICES/`
+
+Each slice gets a file using the slice manifest template.
+
+### Example
+
+`SLICE-04.md`
+
+### It should contain
+
+* objective
+* dependencies
+* scope
+* exclusions
+* outputs
+* acceptance criteria
+* risks
+* what it unlocks
+
+This is likely to become one of the most heavily used planning subfolders.
+
+---
+
+## `planning/STATUS_HISTORY/`
+
+Monthly or periodic status snapshots.
+
+### Example
+
+`2026-04.md`
+
+This helps preserve a historical timeline of the project’s evolution and reduces reliance on commit archaeology alone.
+
+---
+
+# Part 4 — Recommended `docs/ai/` Folder
+
+This folder should contain **AI-facing continuity, alignment, and task-orchestration docs**.
+
+These are not live trackers like `planning/`, and they are not timeless domain/architecture canon like `docs/domain/` or `docs/architecture/`.
+
+They are the **bridge between canon and AI execution**.
+
+---
+
+## Recommended `docs/ai/` tree
+
+```text
+docs/ai/
+├── AI_OPERATING_PROTOCOL.md
+├── SESSION_BOOTSTRAP.md
+├── CANONICAL_CONTEXT_PACK.md
+├── TASK_INTAKE_TEMPLATE.md
+├── AI_GUARDRAILS.md
+├── CANONICAL_DOC_READING_ORDER.md
+├── AI_CHANGE_ESCALATION_RULES.md
+├── AI_OUTPUT_CONTRACT.md
+├── AI_SESSION_CLOSEOUT_CHECKLIST.md
+├── PROMPTING_GUIDELINES.md
+├── TASKS/
+│   ├── TASK_TEMPLATE.md
+│   ├── ACTIVE_TASK.md
+│   └── ...
+├── CONTEXT/
+│   ├── CORE_CONTEXT_SUMMARY.md
+│   ├── DOMAIN_CONTEXT_SUMMARY.md
+│   ├── ARCHITECTURE_CONTEXT_SUMMARY.md
+│   └── DELIVERY_CONTEXT_SUMMARY.md
+└── HANDOFFS/
+    ├── HANDOFF-2026-04-01.md
+    ├── HANDOFF-2026-04-08.md
+    └── ...
+```
+
+This is a strong AI-support structure.
+
+---
+
+# Part 5 — What each `docs/ai/` file should do
+
+## `AI_OPERATING_PROTOCOL.md`
+
+This is the top AI behavior contract.
+
+### It should define:
+
+* how AI should read the repo
+* how to prioritize canonical docs
+* how to treat frozen scope
+* how to treat thin-slice boundaries
+* how to escalate possible changes
+* how to tie outputs to slices and waves
+* how to update trackers when state changes
+
+This is the single most important AI continuity file.
+
+---
+
+## `SESSION_BOOTSTRAP.md`
+
+Tells a new session how to get useful fast.
+
+### It should include:
+
+* project summary
+* current phase
+* frozen v1 posture
+* active slice guidance
+* reading order
+* high-risk drift points
+
+This reduces reorientation cost.
+
+---
+
+## `CANONICAL_CONTEXT_PACK.md`
+
+A compressed, curated canonical summary for AI.
+
+### It should contain:
+
+* project identity
+* frozen scope summary
+* capability matrix summary
+* domain depth summary
+* bounded context summary
+* source-of-truth summary
+* records doctrine summary
+* key ADR summary
+* active execution summary
+
+This is your high-signal context capsule.
+
+---
+
+## `TASK_INTAKE_TEMPLATE.md`
+
+Provides a standardized task framing model.
+
+### It should ask for:
+
+* task title
+* objective
+* related slice
+* related docs
+* core/thin-slice/deferred class
+* expected output
+* exclusions
+* done criteria
+* ADR impact
+
+This improves task quality.
+
+---
+
+## `AI_GUARDRAILS.md`
+
+This file should summarize what the AI must not do casually.
+
+### Example rules
+
+* do not expand frozen scope implicitly
+* do not deepen thin slices without change control
+* do not treat drafts as canon
+* do not bypass glossary and approved vocabulary
+* do not propose architectural changes as settled decisions without ADR treatment
+
+This becomes a lightweight anti-drift policy.
+
+---
+
+## `CANONICAL_DOC_READING_ORDER.md`
+
+This file answers:
+**what should AI read first, second, third, and in what situations?**
+
+Example sections:
+
+* mandatory startup docs
+* docs to read before architecture work
+* docs to read before implementation planning
+* docs to read before code generation
+* docs to read when evaluating scope changes
+
+This is very practical.
+
+---
+
+## `AI_CHANGE_ESCALATION_RULES.md`
+
+This should define when AI should escalate a proposed change rather than silently absorb it.
+
+Examples:
+
+* new domain breadth
+* deeper thin-slice capability
+* changed architecture boundary
+* changed records doctrine
+* changed source-of-truth rule
+
+This helps keep helpfulness from becoming scope mutation.
+
+---
+
+## `AI_OUTPUT_CONTRACT.md`
+
+Defines how AI outputs should be structured.
+
+### It should specify:
+
+* required references to slice/wave when relevant
+* required distinction between canon and proposal
+* required update behavior for trackers or indexes
+* required treatment of assumptions and exclusions
+* preferred formatting for repo-ready artifacts
+
+This creates consistency in generated outputs.
+
+---
+
+## `AI_SESSION_CLOSEOUT_CHECKLIST.md`
+
+Very useful for long-running work.
+
+### It should ask:
+
+* what changed?
+* what artifacts were created/updated?
+* what trackers need updating?
+* what blockers emerged?
+* what should the next session do first?
+* did anything touch change control?
+
+This helps every session leave behind a cleaner project state.
+
+---
+
+## `PROMPTING_GUIDELINES.md`
+
+You specifically care about making the AI collaboration durable.
+
+This file can define:
+
+* how to request next-step work
+* how to reference slices
+* how to request reviews against canon
+* how to frame change requests
+* how to ask for implementation while preserving scope boundaries
+
+This is useful because better prompts reduce drift.
+
+---
+
+# Part 6 — `docs/ai/` Subfolders
+
+---
+
+## `docs/ai/TASKS/`
+
+This can contain reusable task docs.
+
+### Suggested files
+
+* `TASK_TEMPLATE.md`
+* `ACTIVE_TASK.md`
+* optional individual task records if helpful
+
+This is useful when a task is large enough to deserve a tracked artifact.
+
+---
+
+## `docs/ai/CONTEXT/`
+
+This subfolder can store curated summaries.
+
+### Suggested files
+
+* `CORE_CONTEXT_SUMMARY.md`
+* `DOMAIN_CONTEXT_SUMMARY.md`
+* `ARCHITECTURE_CONTEXT_SUMMARY.md`
+* `DELIVERY_CONTEXT_SUMMARY.md`
+
+These help compress the project for faster AI rehydration.
+
+---
+
+## `docs/ai/HANDOFFS/`
+
+This is where session-to-session handoff records can live.
+
+### Handoff files should include:
+
+* what was completed
+* what changed
+* what remains next
+* blockers
+* docs touched
+* whether any decisions were made
+* what to read first next time
+
+This is extremely helpful for long-running workflows.
+
+---
+
+# Part 7 — Division of Responsibility Between `planning/` and `docs/ai/`
+
+This distinction should stay clean.
+
+## `planning/` is for:
+
+* current state
+* live execution control
+* backlog/sprints/waves/slices
+* blockers
+* readiness
+* progress tracking
+
+## `docs/ai/` is for:
+
+* AI behavior rules
+* continuity
+* startup/handoff guidance
+* context compression
+* task framing
+* anti-drift guidance
+
+That separation avoids turning one folder into a catch-all junk drawer.
+
+---
+
+# Part 8 — Most Important Files to Create First
+
+If you do not want to create everything at once, prioritize these.
+
+## First `planning/` files
+
+1. `PROGRAM_DASHBOARD.md`
+2. `CURRENT_PHASE.md`
+3. `CURRENT_SPRINT.md`
+4. `ACTIVE_SLICE.md`
+5. `NEXT_10_ACTIONS.md`
+6. `BLOCKERS_AND_DECISIONS_PENDING.md`
+
+## First `docs/ai/` files
+
+1. `AI_OPERATING_PROTOCOL.md`
+2. `SESSION_BOOTSTRAP.md`
+3. `CANONICAL_CONTEXT_PACK.md`
+4. `TASK_INTAKE_TEMPLATE.md`
+5. `AI_GUARDRAILS.md`
+
+That initial set alone would add a lot of control.
+
+---
+
+# Part 9 — Why this structure works
+
+This folder structure works because it distinguishes four things that projects often blur together:
+
+### 1. Canon
+
+What the project is.
+
+### 2. Plan
+
+What the project is doing right now.
+
+### 3. AI continuity
+
+How future sessions should align themselves.
+
+### 4. Historical control
+
+How progress and decisions are recorded over time.
+
+That separation is what makes large projects manageable.
+
+---
+
+# Part 10 — My recommendation
+
+If I were setting this repo up as the principal engineer, I would treat these folders like this:
+
+## `planning/`
+
+the **live control room**
+
+## `docs/ai/`
+
+the **AI continuity and alignment layer**
+
+And I would insist that both remain actively maintained, not just created once and forgotten.
+
+That is where a lot of long-project success comes from.
+
+---
+
+# Bottom line
+
+The best supporting structure for your workflow is:
+
+## `planning/`
+
+for:
+
+* live state
+* active wave/sprint/slice control
+* blockers
+* dashboards
+* trackers
+* readiness
+
+## `docs/ai/`
+
+for:
+
+* AI operating rules
+* context compression
+* startup guidance
+* handoffs
+* task framing
+* anti-drift behavior
+
+This gives you a durable operating layer around the canonical project docs.
+
+The final topic should be:
+
+**Topic 9 — Recommended Next Output Order: exactly what to draft first from here, in what sequence, and why**

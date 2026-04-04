@@ -1,0 +1,17 @@
+{
+  "name": "@ardtire/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeSpec API contracts for the Ardtire Governance Platform.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "tsp compile .",
+    "typecheck": "tsp compile . --no-emit"
+  },
+  "devDependencies": {
+    "@typespec/compiler": "0.80.0",
+    "@typespec/http": "0.80.0",
+    "@typespec/openapi3": "0.80.0",
+    "@typespec/rest": "0.80.0"
+  }
+}

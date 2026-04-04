@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "commitlint.config.ts",
+    "vitest.workspace.ts",
+    "tooling/vitest-config/base.ts"
+  ],
+  "project": [
+    "**/*.{js,cjs,mjs,ts,cts,mts,json,yaml,yml}"
+  ],
+  "ignore": [
+    "apps/.gitkeep",
+    "packages/.gitkeep",
+    "turbo/generators/templates/.gitkeep",
+    "docs/**",
+    ".github/**",
+    "infra/.gitkeep"
+  ],
+  "ignoreDependencies": [
+    "@commitlint/cli",
+    "@commitlint/config-conventional",
+    "@commitlint/types",
+    "@redocly/cli",
+    "@types/node",
+    "markdownlint-cli2",
+    "yaml"
+  ]
+}

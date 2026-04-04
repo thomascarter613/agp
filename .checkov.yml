@@ -1,0 +1,13 @@
+quiet: true
+compact: true
+download-external-modules: false
+skip-check:
+  - CKV_GHA_7
+framework:
+  - dockerfile
+  - docker_compose
+  - github_configuration
+  - github_actions
+  - terraform
+  - kubernetes
+  - secrets

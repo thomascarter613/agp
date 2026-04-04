@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.devcontainer
+node_modules
+.pnpm-store
+.turbo
+coverage
+dist
+.env
+.env.local
+*.log

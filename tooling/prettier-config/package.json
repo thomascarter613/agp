@@ -1,0 +1,16 @@
+{
+  "name": "@ardtire/prettier-config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compatibility package retained only to satisfy the required initial repository tree. Prettier is not used in this repository; Biome is authoritative.",
+  "license": "UNLICENSED",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "build": "node -e \"process.stdout.write('prettier-config compatibility package\\n')\"",
+    "typecheck": "node -e \"process.stdout.write('prettier-config compatibility package\\n')\"",
+    "test": "vitest run --passWithNoTests"
+  }
+}

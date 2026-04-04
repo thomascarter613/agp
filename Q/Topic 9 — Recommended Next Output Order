@@ -1,0 +1,832 @@
+# Topic 9 — Recommended Next Output Order
+
+**Progress: 9 of 9 topics complete · topic set finished**
+
+Now that the planning model is in place, the next question is not “what documents exist?” but:
+
+**What should be drafted first, in what exact order, and why that order is the safest and most effective?**
+
+For a project at your scale, drafting order matters a lot.
+
+If you draft in the wrong order, later documents will:
+
+* contradict earlier ones
+* force rework
+* prematurely lock details
+* or quietly expand scope
+
+So the correct approach is to draft the documents in an order that:
+
+1. stabilizes vocabulary and scope first
+2. defines the core structure before the edges
+3. defines control before acceleration
+4. defines canonical boundaries before implementation detail
+5. creates maximum leverage for all later docs
+
+---
+
+## The governing rule for document drafting order
+
+Use this rule:
+
+**Write the documents that reduce ambiguity for the most other documents first.**
+
+That means:
+
+* freeze and scope docs first
+* capability and domain-depth docs next
+* bounded-context and source-of-truth docs next
+* slice and delivery-control docs next
+* then domain packs
+* then contracts, quality, and operations
+
+That is the most stable sequence.
+
+---
+
+# Phase 1 — Immediate Canon and Control Layer
+
+These are the first documents I would draft from here, in this exact order.
+
+---
+
+## 1. `README.md`
+
+### Why first
+
+This is the front door to the repo and the project’s simplest orientation artifact.
+
+Everything else gets easier once the repo has a clear top-level explanation of:
+
+* what the platform is
+* what it is not
+* where to start
+* what is canonical
+* how to use the repo
+
+### Why before the other docs
+
+Because all future work benefits from having a clean onboarding anchor.
+
+### What it unlocks
+
+* faster repo orientation
+* cleaner future AI and human handoffs
+* clearer top-level project framing
+
+---
+
+## 2. `docs/project/00_project_foundations/V1_FROZEN_SCOPE.md`
+
+### Why second
+
+This is the most important control artifact in the whole project right now.
+
+It defines:
+
+* what v1 is
+* what frozen means
+* what is included
+* what is excluded
+* how changes are handled
+
+### Why before capability matrices
+
+Because the capability matrix should express the frozen scope, not invent it.
+
+### What it unlocks
+
+* stable scope boundary
+* anti-drift baseline
+* safer drafting of all later docs
+
+---
+
+## 3. `docs/project/00_project_foundations/V1_NON_GOALS_AND_DEFERRED_AREAS.md`
+
+### Why third
+
+Once scope is frozen, the next thing to freeze is the **outside edge** of scope.
+
+This document makes it harder for deferred depth to sneak back in.
+
+### Why before product detail
+
+Because product docs are much clearer when the “not in v1” line is already explicit.
+
+### What it unlocks
+
+* cleaner scope discipline
+* easier thin-slice restraint
+* better review posture later
+
+---
+
+## 4. `docs/project/00_project_foundations/PRINCIPLES_AND_GUARDRAILS.md`
+
+### Why fourth
+
+This gives the project its operating philosophy.
+
+It should state things like:
+
+* authority must be explicit
+* final records are immutable by supersession
+* core before specialization
+* no stealth scope growth
+* docs and ADRs govern decisions
+* thin slices remain thin unless change-controlled
+
+### Why now
+
+Because the project is broad enough that you need guardrails before deeper modeling.
+
+### What it unlocks
+
+* cleaner architecture decisions
+* better review criteria
+* stronger anti-drift behavior
+
+---
+
+# Phase 2 — Product Boundary and Domain Depth Layer
+
+These are the next documents because they convert frozen scope into structured product truth.
+
+---
+
+## 5. `docs/product/V1_CAPABILITY_MATRIX.md`
+
+### Why fifth
+
+This is the first structured statement of what the product contains.
+
+It should classify every major area as:
+
+* core
+* thin slice
+* deferred
+
+### Why before in/out matrix
+
+Because the capability matrix is the broad structured inventory; the in/out matrix is the stricter enforcement companion.
+
+### What it unlocks
+
+* stable capability language
+* domain-depth reasoning
+* better downstream domain doc writing
+
+---
+
+## 6. `docs/product/V1_IN_SCOPE_OUT_OF_SCOPE_MATRIX.md`
+
+### Why sixth
+
+This kills ambiguity.
+
+The capability matrix says what exists.
+This matrix says more sharply what is and is not part of v1.
+
+### Why right after capability matrix
+
+These two should be drafted together conceptually, but this one is slightly downstream because it depends on the capability inventory.
+
+### What it unlocks
+
+* scope enforcement
+* better change-control judgments
+* less later argument about intent
+
+---
+
+## 7. `docs/product/V1_DOMAIN_DEPTH_MODEL.md`
+
+### Why seventh
+
+You now need an explicit explanation of what:
+
+* core
+* thin slice
+* deferred
+
+actually mean in practical terms.
+
+Without this, people will use those labels loosely.
+
+### Why before domain docs
+
+Because every later domain document depends on the meaning of its depth class.
+
+### What it unlocks
+
+* consistent domain documentation
+* consistent testing expectations
+* consistent implementation expectations
+
+---
+
+## 8. `docs/product/V1_RELEASE_INTENT.md`
+
+### Why eighth
+
+Once the shape of v1 is known, define what kind of release it is.
+
+This should answer:
+
+* what v1 is meant to prove
+* what quality level it targets
+* what institutional credibility it must have
+* what it does not promise yet
+
+### What it unlocks
+
+* realistic delivery planning
+* clearer acceptance baselines
+* better quality strategy later
+
+---
+
+# Phase 3 — Core Architecture Boundary Layer
+
+Now that scope and depth are defined, you can safely define the system’s structural boundaries.
+
+---
+
+## 9. `docs/domain/DOMAIN_OVERVIEW.md`
+
+### Why ninth
+
+This is the bridge from product definition into domain structure.
+
+It should summarize the domains and how the project is conceptually divided.
+
+### Why before bounded-context catalog
+
+Because it gives the narrative summary before the stricter catalog.
+
+### What it unlocks
+
+* smoother transition into detailed domain docs
+* shared mental model of the system
+
+---
+
+## 10. `docs/domain/BOUNDED_CONTEXT_CATALOG.md`
+
+### Why tenth
+
+Now you explicitly enumerate the bounded contexts.
+
+This is one of the most important pre-architecture domain-control docs.
+
+### Why before architecture map
+
+Because architecture diagrams and maps are much easier once the contexts are named and listed.
+
+### What it unlocks
+
+* context ownership clarity
+* less domain overlap
+* safer data/API thinking later
+
+---
+
+## 11. `docs/architecture/BOUNDED_CONTEXT_MAP.md`
+
+### Why eleventh
+
+Once the contexts are cataloged, map their relationships.
+
+This is one of the highest-leverage architecture documents in the repo.
+
+### What it unlocks
+
+* clearer ownership boundaries
+* clearer cross-domain interaction rules
+* safer implementation sequencing
+
+---
+
+## 12. `docs/architecture/SOURCE_OF_TRUTH_AND_SYSTEM_BOUNDARIES.md`
+
+### Why twelfth
+
+This defines where truth lives:
+
+* GitHub canon for docs/code
+* governance DB canon for operational state
+* Decidim boundary
+* Payload boundary
+* publication boundary
+
+### Why before deeper architecture docs
+
+Because if this is not settled early, everything else gets blurry.
+
+### What it unlocks
+
+* cleaner integration architecture
+* cleaner data ownership
+* cleaner records doctrine
+
+---
+
+## 13. `docs/security/AUTHORITY_AND_AUTHORIZATION_MODEL.md`
+
+### Why thirteenth
+
+Authority is central to this platform and cannot wait too long.
+
+This document anchors:
+
+* who can do what
+* in what capacity
+* under what institutional legitimacy
+
+### Why before domain deep dives
+
+Because most deep domain docs will reference authority.
+
+### What it unlocks
+
+* coherent permission reasoning
+* safer workflow definitions
+* cleaner API and audit design
+
+---
+
+# Phase 4 — Execution Control Layer
+
+At this point, canon is stable enough to draft the execution-control package.
+
+---
+
+## 14. `docs/implementation/SLICE_MANIFEST_INDEX.md`
+
+### Why fourteenth
+
+Now that the project definition and architecture boundaries are in place, you can reliably define the slice index.
+
+### Why before delivery waves
+
+Because the waves should be built from slice logic, not the other way around.
+
+### What it unlocks
+
+* slice-based planning discipline
+* better sprint sequencing
+* implementation control
+
+---
+
+## 15. `docs/implementation/V1_DELIVERY_WAVES.md`
+
+### Why fifteenth
+
+This converts slices into macro execution stages.
+
+### Why after slice manifest index
+
+Because waves are groupings of slices and readiness thresholds.
+
+### What it unlocks
+
+* execution pacing
+* clearer milestone structure
+* better phase/sprint alignment
+
+---
+
+## 16. `docs/implementation/DOMAIN_BUILD_ORDER.md`
+
+### Why sixteenth
+
+Now define the actual dependency-aware build order across domains.
+
+### Why after waves
+
+Because build order is easier to express once the macro waves exist.
+
+### What it unlocks
+
+* implementation sequencing
+* reduced premature work
+* fewer dependency collisions
+
+---
+
+## 17. `docs/implementation/DEPENDENCY_AND_SEQUENCE_MAP.md`
+
+### Why seventeenth
+
+This formalizes the hidden logic behind build order and slice order.
+
+### What it unlocks
+
+* parallelization decisions
+* blocker visibility
+* stronger sprint planning
+
+---
+
+## 18. `docs/implementation/SCOPE_CHANGE_CONTROL.md`
+
+### Why eighteenth
+
+Now that execution planning exists, lock the rules for changing it.
+
+### Why here
+
+Because once work starts moving faster, this becomes more important, not less.
+
+### What it unlocks
+
+* anti-drift protection during execution
+* safer handling of future ideas
+
+---
+
+## 19. `docs/implementation/TRACEABILITY_MATRIX.md`
+
+### Why nineteenth
+
+Now that product, domain, architecture, and implementation-order artifacts exist, you can connect them.
+
+### Why not earlier
+
+Because traceability is strongest once the main control docs already exist.
+
+### What it unlocks
+
+* coherence checks
+* test planning
+* change-impact analysis
+
+---
+
+# Phase 5 — AI Continuity and Live Control Layer
+
+Now build the files that keep long-horizon execution aligned.
+
+---
+
+## 20. `docs/ai/AI_OPERATING_PROTOCOL.md`
+
+### Why twentieth
+
+Once canon and execution control exist, you can tell future AI sessions how to operate against them.
+
+### What it unlocks
+
+* anti-drift AI behavior
+* repeatable session quality
+* better continuity
+
+---
+
+## 21. `docs/ai/SESSION_BOOTSTRAP.md`
+
+### Why twenty-first
+
+This tells any new session how to rehydrate quickly.
+
+### What it unlocks
+
+* faster future restarts
+* reduced context loss
+
+---
+
+## 22. `docs/ai/CANONICAL_CONTEXT_PACK.md`
+
+### Why twenty-second
+
+This compresses the project into a stable, curated AI-facing context layer.
+
+### What it unlocks
+
+* faster task startup
+* cleaner future handoffs
+* lower prompt burden
+
+---
+
+## 23. `planning/PROGRAM_DASHBOARD.md`
+
+### Why twenty-third
+
+By now there is enough structure to make a meaningful dashboard.
+
+### What it unlocks
+
+* live situational awareness
+* easier continuity
+* clearer review posture
+
+---
+
+## 24. `planning/CURRENT_PHASE.md`
+
+## 25. `planning/CURRENT_SPRINT.md`
+
+## 26. `planning/ACTIVE_SLICE.md`
+
+### Why now
+
+These files become meaningful only once you already have wave, sprint, and slice structure.
+
+### What they unlock
+
+* present-tense project control
+* clearer session focus
+* less opportunistic drift
+
+---
+
+# Phase 6 — Core Domain Packs
+
+Now you can move into the detailed core domain docs in the right order.
+
+---
+
+## 27. `docs/domain/institutional-structure.md`
+
+Because institutional structure underpins authority and workflow.
+
+## 28. `docs/domain/identity-access.md`
+
+Because identity and actor modeling attach directly to institutional structure.
+
+## 29. `docs/domain/authority-eligibility.md`
+
+Because authority depends on those first two.
+
+## 30. `docs/domain/measures-legislative-workflow.md`
+
+Because the measure object is the core governance artifact.
+
+## 31. `docs/domain/records-integrity-audit.md`
+
+Because record doctrine must stabilize before all downstream flows deepen.
+
+## 32. `docs/domain/deliberation-voting.md`
+
+Because voting depends on measures and authority.
+
+## 33. `docs/domain/certification-ratification.md`
+
+Because certification depends on voting and authority.
+
+## 34. `docs/domain/publication-register.md`
+
+Because publication depends on records, certification, and source-of-truth boundaries.
+
+This is the safest core-domain order.
+
+---
+
+# Phase 7 — Thin-Slice Domain Packs
+
+Now draft the specialization docs in adjacency order.
+
+---
+
+## First thin-slice cluster
+
+35. `committees.md`
+36. `multi-chamber-routing.md`
+37. `parliamentary-procedure.md`
+38. `drafting-office.md`
+
+### Why first
+
+These sit closest to the governance core.
+
+---
+
+## Second thin-slice cluster
+
+39. `public-records-requests.md`
+40. `elections.md`
+41. `budget-packages.md`
+
+### Why second
+
+These are still governance-adjacent but a bit broader.
+
+---
+
+## Third thin-slice cluster
+
+42. `procurement.md`
+43. `licensing.md`
+44. `enforcement.md`
+45. `adjudication.md`
+
+### Why third
+
+These are more administrative and quasi-regulatory, so they should come after the governance-adjacent specializations are stabilized.
+
+---
+
+# Phase 8 — Data, API, Quality, UX, Operations
+
+Once the domain packs are stable, draft the supporting system-definition layers.
+
+---
+
+## Data
+
+46. `CONCEPTUAL_DATA_MODEL.md`
+47. `LOGICAL_DATA_MODEL.md`
+48. `DATA_OWNERSHIP_MATRIX.md`
+49. `VERSIONING_AND_SUPERSESSION_MODEL.md`
+
+## API
+
+50. `API_STRATEGY.md`
+51. `API_SURFACE_BLUEPRINT.md`
+52. `DOMAIN_ENDPOINT_OWNERSHIP.md`
+53. `V1_ACTION_CATALOG.md`
+
+## Quality
+
+54. `V1_TEST_STRATEGY.md`
+55. `CRITICAL_WORKFLOW_TEST_MATRIX.md`
+56. `DOMAIN_MINIMUM_ACCEPTANCE_CRITERIA.md`
+
+## UX
+
+57. `UX_STRATEGY.md`
+58. `INFORMATION_ARCHITECTURE.md`
+59. `APPLICATION_NAVIGATION_MODEL.md`
+
+## Operations
+
+60. `OPERATIONS_OVERVIEW.md`
+61. `ENVIRONMENTS_AND_RELEASE_MODEL.md`
+62. `MONITORING_AND_ALERTING_BASELINE.md`
+
+### Why this whole phase comes later
+
+Because these docs are stronger and more stable once the domain and control layers already exist.
+
+---
+
+# Phase 9 — ADR Pack
+
+ADRs should start early, but drafting them as a disciplined set is easiest once the main control and architecture docs exist.
+
+Recommended first ADR drafting order:
+
+1. system classification
+2. GitHub as canonical knowledge source
+3. retrieval-augmented context architecture
+4. modular monolith first
+5. PostgreSQL as canonical governance store
+6. immutable final records by supersession
+7. tamper-evident official records
+8. thin-slice specialization strategy for v1
+9. rule-versioned governance outcomes
+10. public/private visibility model
+11. gazette/register publication doctrine
+12. Keycloak for identity and SSO
+13. Decidim as participation boundary
+14. Payload as non-canonical editorial surface
+
+### Why not draft all ADRs first
+
+Because ADRs are better when they are grounded in the control and architecture docs, not floating above them.
+
+---
+
+# The first 10 documents I recommend you actually draft
+
+If you want the strict practical starting list from this moment, I would use this exact order:
+
+1. `README.md`
+2. `docs/project/00_project_foundations/V1_FROZEN_SCOPE.md`
+3. `docs/project/00_project_foundations/V1_NON_GOALS_AND_DEFERRED_AREAS.md`
+4. `docs/project/00_project_foundations/PRINCIPLES_AND_GUARDRAILS.md`
+5. `docs/product/V1_CAPABILITY_MATRIX.md`
+6. `docs/product/V1_IN_SCOPE_OUT_OF_SCOPE_MATRIX.md`
+7. `docs/product/V1_DOMAIN_DEPTH_MODEL.md`
+8. `docs/domain/DOMAIN_OVERVIEW.md`
+9. `docs/architecture/BOUNDED_CONTEXT_MAP.md`
+10. `docs/implementation/SLICE_MANIFEST_INDEX.md`
+
+That first ten-document package gives you the highest leverage fastest.
+
+---
+
+# The best bundled drafting sequence
+
+If you want to work in grouped batches rather than individual files, use these bundles:
+
+## Bundle A — Control Baseline
+
+* README
+* frozen scope
+* non-goals
+* principles/guardrails
+
+## Bundle B — Product Boundary
+
+* capability matrix
+* in/out matrix
+* domain depth model
+* release intent
+
+## Bundle C — Core Architecture Boundary
+
+* domain overview
+* bounded context catalog
+* bounded context map
+* source of truth and system boundaries
+* authority and authorization model
+
+## Bundle D — Execution Control
+
+* slice manifest index
+* delivery waves
+* domain build order
+* dependency and sequence map
+* scope change control
+* traceability matrix
+
+## Bundle E — AI Continuity
+
+* AI operating protocol
+* session bootstrap
+* canonical context pack
+* dashboard/current-state files
+
+## Bundle F onward
+
+* core domain packs
+* thin-slice domain packs
+* data/API
+* quality/UX/ops
+* ADRs
+
+That is the cleanest working sequence.
+
+---
+
+# Why this order is the right one
+
+This order works because it follows a strong dependency chain:
+
+### First
+
+Define what the project is.
+
+### Then
+
+Define what v1 is.
+
+### Then
+
+Define how deep each area goes.
+
+### Then
+
+Define how the system is divided.
+
+### Then
+
+Define how work proceeds.
+
+### Then
+
+Define how future sessions stay aligned.
+
+### Then
+
+Define detailed domains and supporting system layers.
+
+That is exactly the right progression for a project like this.
+
+---
+
+# Final recommendation
+
+From here, the best next drafting sequence is:
+
+## Immediate sequence
+
+1. `README.md`
+2. `V1_FROZEN_SCOPE.md`
+3. `V1_NON_GOALS_AND_DEFERRED_AREAS.md`
+4. `PRINCIPLES_AND_GUARDRAILS.md`
+5. `V1_CAPABILITY_MATRIX.md`
+6. `V1_IN_SCOPE_OUT_OF_SCOPE_MATRIX.md`
+7. `V1_DOMAIN_DEPTH_MODEL.md`
+8. `DOMAIN_OVERVIEW.md`
+9. `BOUNDED_CONTEXT_MAP.md`
+10. `SLICE_MANIFEST_INDEX.md`
+
+That is the sequence I would use as the senior/principal-engineer-approved starting path.
+
+The next best move is to begin drafting **document 1 of that sequence: `README.md`**.

@@ -1,0 +1,1248 @@
+# Revised Canonical Pre-Code Document Manifest
+
+Below is the **revised canonical pre-code document manifest** for the repo, updated for the **frozen broad v1**.
+
+The goal of this manifest is not just to list documents. It is to create a **controlled, professional pre-implementation package** that can support:
+
+- a deep governance core
+    
+- thin-slice v1 support for many adjacent institutional domains
+    
+- strong scope control
+    
+- architectural traceability
+    
+- long-lived human + AI collaboration
+    
+
+---
+
+## What changed because of the frozen broad v1
+
+Before the freeze, a normal pre-code manifest could focus mainly on:
+
+- vision
+    
+- requirements
+    
+- architecture
+    
+- delivery planning
+    
+
+Now it must also explicitly support:
+
+- **scope freeze enforcement**
+    
+- **domain depth control**
+    
+- **thin-slice vs core distinction**
+    
+- **records and evidentiary integrity**
+    
+- **future public-sector-capable modeling without uncontrolled v1 expansion**
+    
+- **AI continuity and project memory**
+    
+
+So the manifest has become more formal and more operational.
+
+---
+
+# 1. Root-Level Control Artifacts
+
+These live at the root because they orient every person and every future AI session before they descend into subfolders.
+
+```text
+/
+├── README.md
+├── CONTRIBUTING.md
+├── WAYS_OF_WORKING.md
+├── REPO_MAP.md
+├── GLOSSARY.md
+├── DECISION_INDEX.md
+├── CHANGELOG.md
+├── docs/
+├── planning/
+└── specs/
+```
+
+## Required files
+
+### `README.md`
+
+The top-level explanation of:
+
+- what Ardtire Platform is
+    
+- what problem it solves
+    
+- what is canonical
+    
+- what is draft
+    
+- where to start reading
+    
+- how this repo is meant to be used
+    
+
+### `CONTRIBUTING.md`
+
+Defines:
+
+- contribution rules
+    
+- branch/PR expectations
+    
+- doc editing expectations
+    
+- naming conventions
+    
+- review expectations
+    
+- how not to break canonical order
+    
+
+### `WAYS_OF_WORKING.md`
+
+Defines how the project is run day to day:
+
+- documentation-first expectations
+    
+- scope freeze handling
+    
+- decision recording
+    
+- working slice by slice
+    
+- how humans and AI should collaborate
+    
+
+### `REPO_MAP.md`
+
+A plain-language guided map of the repo:
+
+- what each major root folder is for
+    
+- what belongs where
+    
+- where not to put things
+    
+- where canonical docs live
+    
+- where drafts may live
+    
+
+### `GLOSSARY.md`
+
+Defines canonical vocabulary and prevents terminological drift.
+
+Examples:
+
+- body
+    
+- office
+    
+- officeholder
+    
+- measure
+    
+- proposal
+    
+- certification
+    
+- ratification
+    
+- publication
+    
+- supersession
+    
+- thin slice
+    
+- canonical
+    
+- deferred
+    
+
+### `DECISION_INDEX.md`
+
+A top-level map to ADRs and major decisions.
+
+### `CHANGELOG.md`
+
+Project-level historical change log.
+
+---
+
+# 2. Project Foundations
+
+```text
+docs/project/00_project_foundations/
+```
+
+This folder defines the project’s identity, scope, frozen baseline, and strategic guardrails.
+
+## Required files
+
+### `PROJECT_CHARTER.md`
+
+Defines:
+
+- project name
+    
+- purpose
+    
+- sponsor/owner
+    
+- mission
+    
+- scope at a high level
+    
+- success framing
+    
+
+### `SYSTEM_CLASSIFICATION.md`
+
+Explains what class of system this is.
+
+For this project, it should clearly state that the platform is:
+
+- a formal institutional governance platform
+    
+- usable for nonprofit governance
+    
+- structurally extensible toward broader public-sector-style institutional workflows
+    
+- not merely a generic voting app or CMS
+    
+
+### `PROJECT_SCOPE_BASELINE.md`
+
+Defines the baseline project scope in structured form.
+
+### V1_FROZEN_SCOPE.md
+
+One of the most important documents.
+
+It should explicitly define:
+
+- what the frozen v1 is
+    
+- what “frozen” means operationally
+    
+- what belongs in v1
+    
+- what does not belong in v1
+    
+- how changes are handled
+    
+
+### `V1_NON_GOALS_AND_DEFERRED_AREAS.md`
+
+Defines the line between:
+
+- v1 included
+    
+- v1 thin-slice only
+    
+- explicitly deferred beyond v1
+    
+
+### `SUCCESS_CRITERIA.md`
+
+States what success means at project and v1 levels.
+
+### `PRINCIPLES_AND_GUARDRAILS.md`
+
+Defines architectural and delivery principles such as:
+
+- canonical docs before implementation detail
+    
+- modular monolith first
+    
+- immutable official records by supersession
+    
+- no stealth scope growth
+    
+- authority must be explicit
+    
+- published records are first-class
+    
+
+### `ASSUMPTIONS_AND_CONSTRAINTS.md`
+
+Captures all major assumptions and constraints, including:
+
+- staffing assumptions
+    
+- hosting assumptions
+    
+- security assumptions
+    
+- product constraints
+    
+- delivery constraints
+    
+
+### `RISKS_AND_COMPLEXITY_DRIVERS.md`
+
+Explains the main sources of program risk.
+
+### `STAKEHOLDER_MODEL.md`
+
+Defines stakeholder types:
+
+- sponsor
+    
+- institutional operators
+    
+- public readers
+    
+- members
+    
+- administrators
+    
+- certifying officers
+    
+- future maintainers
+    
+- developers
+    
+
+### `INSTITUTION_TYPES_AND_TARGET_FIT.md`
+
+Explains target institution categories:
+
+- nonprofit society
+    
+- board/council
+    
+- civic body
+    
+- formal institutional assembly
+    
+- future public-sector-capable fit
+    
+
+---
+
+# 3. Discovery and Strategic Framing
+
+```text
+docs/project/01_discovery_strategy/
+```
+
+These documents capture the “why” and the strategic framing behind the platform.
+
+## Required files
+
+### `PROBLEM_STATEMENT.md`
+
+What problem exists and why existing approaches are insufficient.
+
+### `VISION_AND_STRATEGIC_INTENT.md`
+
+Longer-horizon framing of what the platform is intended to become.
+
+### `VALUE_PROPOSITION.md`
+
+What value the platform creates for its target institutions.
+
+### `USER_AND_ACTOR_LANDSCAPE.md`
+
+Catalog of all relevant actor classes.
+
+### `INSTITUTIONAL_USE_CASES.md`
+
+Cross-institution use cases:
+
+- nonprofit internal governance
+    
+- council measure workflow
+    
+- public register publication
+    
+- committee recommendation
+    
+- adjudicative matter tracking
+    
+- election result certification
+    
+
+### `NONPROFIT_TO_PUBLIC_SECTOR_EXPANSION_LOGIC.md`
+
+Explains how the system is designed to grow from nonprofit use toward broader institutional use without rebuilding from scratch.
+
+### `COMPETITIVE_AND_COMPARATIVE_LANDSCAPE.md`
+
+Optional but useful comparison against adjacent categories of tools.
+
+### `ADOPTION_AND_CHANGE_MANAGEMENT_CONSIDERATIONS.md`
+
+How institutions would adopt and operationalize the platform.
+
+---
+
+# 4. Product Definition
+
+```text
+docs/product/
+```
+
+This is where the frozen broad v1 gets defined in product terms.
+
+## Required files
+
+### `PRODUCT_OVERVIEW.md`
+
+A high-level product explanation.
+
+### `V1_RELEASE_INTENT.md`
+
+What v1 is trying to achieve, and what kind of release it is.
+
+### `V1_CAPABILITY_MATRIX.md`
+
+One of the most important documents in the whole repo.
+
+It should list every major domain/capability and classify it as:
+
+- core
+    
+- thin slice
+    
+- deferred
+    
+
+It should also explain what is actually included for each.
+
+### `V1_IN_SCOPE_OUT_OF_SCOPE_MATRIX.md`
+
+A stricter control document than the capability matrix.
+
+This is where ambiguity dies.
+
+### `V1_DOMAIN_DEPTH_MODEL.md`
+
+Defines the difference between:
+
+- full-depth core implementation
+    
+- thin-slice implementation
+    
+- deferred implementation
+    
+
+This document is essential now that broad v1 has been frozen.
+
+### `PERSONAS_AND_INSTITUTION_TYPES.md`
+
+Who the product serves and how their needs differ.
+
+### `USER_JOBS_TO_BE_DONE.md`
+
+Core tasks by actor type.
+
+### `ROLE_CAPABILITY_SUMMARY.md`
+
+Maps platform roles and institutional roles to capabilities.
+
+### `V1_ACCEPTANCE_BASELINE.md`
+
+Defines what must be true for v1 to be considered complete at a product level.
+
+### `OUTCOME_MEASURES.md`
+
+Defines non-code success indicators.
+
+---
+
+# 5. Domain Documentation
+
+```text
+docs/domain/
+```
+
+This folder defines the bounded contexts and domain model.
+
+There are two classes of domain docs now:
+
+- **core domains**
+    
+- **thin-slice domains**
+    
+
+That distinction must be explicit.
+
+---
+
+## 5A. Cross-Domain Documents
+
+### `DOMAIN_OVERVIEW.md`
+
+High-level summary of all domains.
+
+### `BOUNDED_CONTEXT_CATALOG.md`
+
+Catalog of every bounded context and its ownership boundaries.
+
+### `DOMAIN_RELATIONSHIP_MAP.md`
+
+How domains relate without collapsing into one another.
+
+### `DOMAIN_EVENT_CATALOG.md`
+
+Canonical domain events.
+
+### `DOMAIN_ENTITY_CATALOG.md`
+
+Cross-project catalog of major entities.
+
+### `STATE_MACHINE_INDEX.md`
+
+List of all stateful processes and their authoritative home docs.
+
+### `AUTHORITY_CONCEPT_MODEL.md`
+
+Defines authority as a domain concept, not just a permission flag.
+
+### `RECORD_CLASSIFICATION_MODEL.md`
+
+Defines classes of records:
+
+- working
+    
+- official
+    
+- published
+    
+- sensitive
+    
+- auditable
+    
+- superseded
+    
+- archived
+    
+
+---
+
+## 5B. Core Domain Documents
+
+These are the fully implemented core domains for v1.
+
+### `identity-access.md`
+
+Identity, authentication, user accounts, actor identity.
+
+### `institutional-structure.md`
+
+Institutions, bodies, offices, officeholders, terms.
+
+### `authority-eligibility.md`
+
+Authority resolution, standing, eligibility rules, action legitimacy.
+
+### `measures-legislative-workflow.md`
+
+Proposal and measure lifecycle, states, actions.
+
+### `deliberation-voting.md`
+
+Debate windows, voting, tally logic, quorum and thresholds.
+
+### `certification-ratification.md`
+
+Certification, ratification, formal outcome finalization.
+
+### `publication-register.md`
+
+Official publication, register/gazette records, public visibility.
+
+### `records-integrity-audit.md`
+
+Auditability, tamper-evident records, evidence model, supersession.
+
+---
+
+## 5C. Thin-Slice Domain Documents
+
+These are present in v1 but intentionally constrained.
+
+### `committees.md`
+
+Committee and subcommittee first slice.
+
+### `multi-chamber-routing.md`
+
+Basic multi-body transmission and review.
+
+### `parliamentary-procedure.md`
+
+Narrow motion/ruling model for v1.
+
+### `drafting-office.md`
+
+Drafting review and official text support.
+
+### `public-records-requests.md`
+
+Minimal records request workflow.
+
+### `elections.md`
+
+Institutional election thin slice.
+
+### `budget-packages.md`
+
+Budget package and appropriation proposal slice.
+
+### `procurement.md`
+
+Procurement approval slice.
+
+### `licensing.md`
+
+Licensing application/decision slice.
+
+### `enforcement.md`
+
+Enforcement case thin slice.
+
+### `adjudication.md`
+
+Adjudicative matter thin slice.
+
+---
+
+## Standard domain-doc template
+
+Every domain document should follow the same structure:
+
+1. Purpose
+    
+2. Why this domain exists
+    
+3. Actors
+    
+4. Core concepts/entities
+    
+5. Authority implications
+    
+6. Lifecycle/state model
+    
+7. Records produced
+    
+8. Public/private visibility model
+    
+9. v1 included scope
+    
+10. v1 excluded scope
+    
+11. Integration points
+    
+12. Future expansion notes
+    
+
+This consistency will matter enormously at 400+ docs.
+
+---
+
+# 6. Architecture
+
+```text
+docs/architecture/
+```
+
+These documents define the overall system shape.
+
+## Required files
+
+### `ARCHITECTURE_OVERVIEW.md`
+
+Top-level architecture summary.
+
+### `SYSTEM_CONTEXT.md`
+
+System in relation to users and external systems.
+
+### `BOUNDED_CONTEXT_MAP.md`
+
+A critical architecture artifact.
+
+### `SOURCE_OF_TRUTH_AND_SYSTEM_BOUNDARIES.md`
+
+Defines what is canonical where:
+
+- GitHub docs/code canon
+    
+- governance DB canon
+    
+- Decidim boundary
+    
+- Payload boundary
+    
+- public publication boundary
+    
+
+### `CANONICAL_DATA_MODEL.md`
+
+High-level canonical data architecture.
+
+### `ENTITY_RELATIONSHIP_OVERVIEW.md`
+
+Logical entity relationship overview.
+
+### `INTEGRATION_ARCHITECTURE.md`
+
+Defines internal and external integrations.
+
+### `APPLICATION_SURFACE_MODEL.md`
+
+Defines the platform’s user-facing surfaces.
+
+### `PUBLIC_PRIVATE_VISIBILITY_ARCHITECTURE.md`
+
+Separates private workflow from public publication.
+
+### `RECORDS_INTEGRITY_ARCHITECTURE.md`
+
+One of the most important architecture docs.
+
+### `AUDIT_AND_EVIDENCE_ARCHITECTURE.md`
+
+How evidence and auditability are designed.
+
+### `CONFIGURATION_AND_RULES_ARCHITECTURE.md`
+
+How governance rules are modeled and versioned.
+
+### `DOCUMENT_AND_CONTENT_ARCHITECTURE.md`
+
+How document-like artifacts are handled.
+
+### `SEARCH_AND_RETRIEVAL_ARCHITECTURE.md`
+
+How the future GitHub+retrieval architecture works.
+
+### `DEPLOYMENT_ARCHITECTURE.md`
+
+Deployment and environment shape.
+
+### `OBSERVABILITY_ARCHITECTURE.md`
+
+Monitoring, logging, metrics, tracing posture.
+
+---
+
+# 7. Data and Information Design
+
+```text
+docs/data/
+```
+
+These documents define how information is structured and managed.
+
+## Required files
+
+### `CONCEPTUAL_DATA_MODEL.md`
+
+Big-picture conceptual model.
+
+### `LOGICAL_DATA_MODEL.md`
+
+Logical data design.
+
+### `DATA_OWNERSHIP_MATRIX.md`
+
+Which context owns which data.
+
+### `CANONICAL_IDENTIFIERS.md`
+
+How important entities are identified.
+
+### `VERSIONING_AND_SUPERSESSION_MODEL.md`
+
+How record evolution works without destructive mutation.
+
+### `RETENTION_AND_ARCHIVAL_MODEL.md`
+
+Retention and archival principles.
+
+### `DATA_CLASSIFICATION_MODEL.md`
+
+Sensitivity and exposure classes.
+
+### `AUDIT_DATA_REQUIREMENTS.md`
+
+What audit data must exist.
+
+### `REPORTING_AND_EXPORT_MODEL.md`
+
+Reporting, exports, evidence bundles, public records export implications.
+
+---
+
+# 8. API and Contract Design
+
+```text
+docs/api/
+```
+
+These define the API posture before detailed implementation.
+
+## Required files
+
+### `API_STRATEGY.md`
+
+Overall API design approach.
+
+### `API_SURFACE_BLUEPRINT.md`
+
+High-level list of resources/actions by domain.
+
+### `DOMAIN_ENDPOINT_OWNERSHIP.md`
+
+Prevents endpoint ownership confusion.
+
+### `V1_ACTION_CATALOG.md`
+
+Defines supported v1 actions.
+
+### `COMMANDS_AND_QUERIES_MODEL.md`
+
+Action vs read separation.
+
+### `ERROR_HANDLING_AND_PROBLEM_DETAILS.md`
+
+Canonical error strategy.
+
+### `AUTHENTICATION_AND_AUTHORIZATION_SURFACE.md`
+
+How auth shows up in the API.
+
+### `WEBHOOKS_AND_EVENTS_STRATEGY.md`
+
+If asynchronous integration/events matter, define it here.
+
+### `OPENAPI_GOVERNANCE_RULES.md`
+
+How API contracts are governed, versioned, and treated canonically.
+
+---
+
+# 9. Security, Authority, and Integrity
+
+```text
+docs/security/
+```
+
+This area becomes especially important in your frozen broad v1.
+
+## Required files
+
+### `SECURITY_OVERVIEW.md`
+
+Overall security posture.
+
+### `AUTHORITY_AND_AUTHORIZATION_MODEL.md`
+
+A critical document.
+
+### `IDENTITY_ASSURANCE_MODEL.md`
+
+Identity confidence and step-up expectations.
+
+### `SENSITIVE_ACTION_SECURITY_MODEL.md`
+
+What actions are sensitive and how they are protected.
+
+### `OFFICIAL_RECORD_INTEGRITY_MODEL.md`
+
+The policy-level counterpart to the architecture document.
+
+### `KEY_AND_SIGNATURE_STRATEGY.md`
+
+Digital signature and key management direction.
+
+### `AUDIT_AND_EVIDENCE_REQUIREMENTS.md`
+
+Security and evidentiary audit requirements.
+
+### `PRIVACY_AND_CONFIDENTIALITY_MODEL.md`
+
+Visibility and confidentiality posture.
+
+### `THREAT_MODEL.md`
+
+Threat modeling baseline.
+
+---
+
+# 10. UX and Interaction Planning
+
+```text
+docs/design/
+```
+
+These define the user-experience architecture, not just pretty UI.
+
+## Required files
+
+### `UX_STRATEGY.md`
+
+Overall UX approach.
+
+### `INFORMATION_ARCHITECTURE.md`
+
+How information is organized.
+
+### `APPLICATION_NAVIGATION_MODEL.md`
+
+Navigation model across surfaces.
+
+### `SURFACE_BY_SURFACE_USER_EXPERIENCE.md`
+
+Experience model by application surface.
+
+### `ROLE_BASED_INTERACTION_MODEL.md`
+
+How role/authority changes workflows.
+
+### `PUBLICATION_AND_REGISTER_EXPERIENCE.md`
+
+Public record and register UX.
+
+### `ADMINISTRATIVE_WORKBENCH_CONCEPT.md`
+
+Administrative/control-plane UX concept.
+
+### `ACCESSIBILITY_AND_USABILITY_BASELINE.md`
+
+Baseline accessibility and usability expectations.
+
+---
+
+# 11. Quality and Testing Strategy
+
+```text
+docs/quality/
+```
+
+Because the project now has both deep and thin-slice domains, the test docs must reflect depth differences.
+
+## Required files
+
+### `V1_TEST_STRATEGY.md`
+
+Overall testing strategy.
+
+### `TEST_PYRAMID_AND_SCOPE.md`
+
+How tests are distributed.
+
+### `CRITICAL_WORKFLOW_TEST_MATRIX.md`
+
+Critical end-to-end paths.
+
+### `DOMAIN_MINIMUM_ACCEPTANCE_CRITERIA.md`
+
+Important because thin slices do not need the same test depth as core domains.
+
+### `INTEGRITY_AND_AUDIT_TEST_REQUIREMENTS.md`
+
+Tests for records, audit, evidence, supersession.
+
+### `SECURITY_TEST_STRATEGY.md`
+
+Security testing expectations.
+
+### `CONTRACT_TEST_STRATEGY.md`
+
+API contract validation.
+
+### `END_TO_END_SCENARIO_CATALOG.md`
+
+List of scenario-level flows to validate.
+
+---
+
+# 12. Delivery and Implementation Planning
+
+```text
+docs/implementation/
+```
+
+This is where the frozen plan turns into execution.
+
+## Required files
+
+### `IMPLEMENTATION_STRATEGY.md`
+
+Top-level implementation approach.
+
+### `V1_DELIVERY_WAVES.md`
+
+Ordered implementation waves.
+
+### `DOMAIN_BUILD_ORDER.md`
+
+Which domains come first and why.
+
+### `SLICE_MANIFEST_INDEX.md`
+
+Catalog of implementation slices.
+
+### `MVP_ACCEPTANCE_BASELINE.md`
+
+Delivery baseline for “done enough.”
+
+### `DEPENDENCY_AND_SEQUENCE_MAP.md`
+
+A critical planning artifact.
+
+### `ENVIRONMENT_STRATEGY.md`
+
+Environment setup and progression.
+
+### `SEEDING_AND_BOOTSTRAP_STRATEGY.md`
+
+How environments start from zero.
+
+### `SCOPE_CHANGE_CONTROL.md`
+
+Prevents stealth scope growth.
+
+### `DONE_DEFINITION.md`
+
+What “done” means in this project.
+
+---
+
+# 13. Operations Readiness
+
+```text
+docs/operations/
+```
+
+These prepare the system to be run responsibly.
+
+## Required files
+
+### `OPERATIONS_OVERVIEW.md`
+
+Operational philosophy and responsibilities.
+
+### `ENVIRONMENTS_AND_RELEASE_MODEL.md`
+
+Env model and release pathway.
+
+### `BACKUP_AND_RECOVERY_STRATEGY.md`
+
+Resilience baseline.
+
+### `INCIDENT_RESPONSE_BASELINE.md`
+
+Incident handling expectations.
+
+### `MONITORING_AND_ALERTING_BASELINE.md`
+
+Ops monitoring baseline.
+
+### `RUNBOOK_INDEX.md`
+
+Index of operational runbooks.
+
+---
+
+# 14. ADR Set
+
+```text
+docs/adr/
+```
+
+Your frozen broad v1 now requires a disciplined ADR package.
+
+## Minimum ADRs
+
+- `ADR-001-system-classification-formal-institutional-governance-platform.md`
+    
+- `ADR-002-github-as-canonical-knowledge-source.md`
+    
+- `ADR-003-retrieval-augmented-context-architecture.md`
+    
+- `ADR-004-modular-monolith-first.md`
+    
+- `ADR-005-postgresql-as-canonical-governance-store.md`
+    
+- `ADR-006-keycloak-for-identity-and-sso.md`
+    
+- `ADR-007-decidim-as-participation-record-boundary.md`
+    
+- `ADR-008-payload-as-non-canonical-editorial-surface.md`
+    
+- `ADR-009-immutable-final-records-by-supersession.md`
+    
+- `ADR-010-tamper-evident-official-records.md`
+    
+- `ADR-011-thin-slice-specialization-strategy-for-v1.md`
+    
+- `ADR-012-rule-versioned-governance-outcomes.md`
+    
+- `ADR-013-public-private-visibility-boundary-model.md`
+    
+- `ADR-014-gazette-register-publication-doctrine.md`
+    
+
+---
+
+# 15. AI and Continuity Layer
+
+This was not always mandatory in traditional projects, but for your workflow it is now essential.
+
+```text
+docs/ai/
+planning/
+```
+
+## Recommended AI documents
+
+### `docs/ai/AI_OPERATING_PROTOCOL.md`
+
+Defines how AI should work with the repo.
+
+### `docs/ai/SESSION_BOOTSTRAP.md`
+
+How to start a new session correctly.
+
+### `docs/ai/CANONICAL_CONTEXT_PACK.md`
+
+Minimal canonical set to rehydrate a new AI session.
+
+### `docs/ai/TASK_INTAKE_TEMPLATE.md`
+
+How to frame tasks in a repeatable way.
+
+## Recommended planning files
+
+### `planning/PROGRAM_DASHBOARD.md`
+
+Current state of the program.
+
+### `planning/CURRENT_PHASE.md`
+
+Where the program currently is.
+
+### `planning/CURRENT_SPRINT.md`
+
+Current sprint focus.
+
+### `planning/ACTIVE_SLICE.md`
+
+What slice is being worked now.
+
+### `planning/NEXT_10_ACTIONS.md`
+
+Immediate next actions.
+
+### `planning/BLOCKERS_AND_DECISIONS_PENDING.md`
+
+Live blockers.
+
+### `planning/IMPLEMENTATION_BACKLOG.md`
+
+Ordered implementation backlog.
+
+### `planning/DOC_COMPLETION_TRACKER.md`
+
+Documentation completeness tracker.
+
+### `planning/ADR_STATUS_TRACKER.md`
+
+Decision status tracker.
+
+### `planning/RELEASE_READINESS_TRACKER.md`
+
+Readiness tracker.
+
+---
+
+# Why this manifest is now canonical-worthy
+
+This revised manifest works because it does five things your project now requires:
+
+### 1. It enforces scope
+
+The frozen broad v1 needs control documents, not just aspiration docs.
+
+### 2. It separates core vs thin-slice domains
+
+That distinction is now fundamental.
+
+### 3. It supports traceability
+
+Product, domain, architecture, API, implementation, and testing can now line up.
+
+### 4. It supports long-lived collaboration
+
+Both human and AI contributors can orient themselves quickly.
+
+### 5. It gives you a durable pre-code operating system
+
+Not just a pile of markdown files.
+
+---
+
+# Recommended interpretation
+
+Treat this manifest as:
+
+- the **canonical pre-code document inventory**
+    
+- the **target repo doc map before implementation deepens**
+    
+- the **governance mechanism for future planning and execution**
+    
+
+Not every document must be completed before any implementation begins, but this is the complete target set for a disciplined pre-code phase.
+
+---
+
+# Most important documents to write first
+
+If we were to prioritize within this manifest, the highest-priority files would be:
+
+1. `README.md`
+    
+2. `docs/project/00_project_foundations/V1_FROZEN_SCOPE.md`
+    
+3. `docs/product/V1_CAPABILITY_MATRIX.md`
+    
+4. `docs/product/V1_IN_SCOPE_OUT_OF_SCOPE_MATRIX.md`
+    
+5. `docs/product/V1_DOMAIN_DEPTH_MODEL.md`
+    
+6. `docs/domain/DOMAIN_OVERVIEW.md`
+    
+7. `docs/architecture/BOUNDED_CONTEXT_MAP.md`
+    
+8. `docs/architecture/SOURCE_OF_TRUTH_AND_SYSTEM_BOUNDARIES.md`
+    
+9. `docs/security/AUTHORITY_AND_AUTHORIZATION_MODEL.md`
+    
+10. `docs/implementation/SLICE_MANIFEST_INDEX.md`
+    
+
+These are the documents that make everything else easier and safer.
+
+---
+
+# Bottom line
+
+The revised manifest is larger than a normal pre-code set because your v1 is larger than a normal MVP.
+
+But it is not bloat. It is proportional to the complexity of the platform you have now frozen.
+
+The next topic should be:
+
+**Topic 3 — Slice Manifests Ordered by Implementation Priority**
